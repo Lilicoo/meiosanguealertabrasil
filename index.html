@@ -12,7 +12,7 @@
 <meta property="og:description" content="35 perguntas para descobrir quem é o seu parente divino.">
 <meta property="og:image" content="img/zeus.webp">
 <link rel="preload" href="fontes/unbounded-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilo.css?v=11">
+<link rel="stylesheet" href="estilo.css?v=12">
 </head>
 <body>
 <div class="fundo" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -32,6 +32,7 @@
     <a href="#teste" class="botao grande">Começar o teste</a>
     <p class="mini">Leva uns 7 minutos. Seu progresso fica salvo.</p>
     <a href="#quizlivros" class="botao claro grande ql-home">Quiz dos livros: você é fã de verdade?</a>
+    <a href="#poder" class="botao claro grande ql-home">Teste do poder: qual é a sua habilidade?</a>
 
     <div class="faixa" id="faixa"></div>
 
@@ -84,6 +85,12 @@
     <div id="ql"></div>
   </section>
 
+  <!-- TESTE DO PODER -->
+  <section id="poder" class="tela" hidden>
+    <h1 class="titulo">Teste do<br><em>poder</em></h1>
+    <div id="pd"></div>
+  </section>
+
   <!-- DEUSES -->
   <section id="deuses" class="tela" hidden>
     <h1 class="titulo">Os 18 deuses<br><em>do teste</em></h1>
@@ -118,7 +125,8 @@
   <a href="#sobre" data-aba="sobre"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5" stroke-linecap="round"/></svg>Sobre</a>
 </nav>
 
-<script type="module" src="js/app.js?v=11"></script>
-<script type="module" src="js/quiz.js?v=11"></script>
+<script type="module" src="js/app.js?v=12"></script>
+<script type="module" src="js/quiz.js?v=12"></script>
+<script type="module" src="js/poder.js?v=12"></script>
 </body>
 </html>

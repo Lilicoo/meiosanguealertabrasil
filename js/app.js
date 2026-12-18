@@ -1,5 +1,5 @@
-import { DEUSES, PERGUNTAS } from './dados.js?v=11';
-import { calcular } from './calculo.js?v=11';
+import { DEUSES, PERGUNTAS } from './dados.js?v=12';
+import { calcular } from './calculo.js?v=12';
 
 const $ = s => document.querySelector(s);
 const CHAVE = 'msab-teste-v1';
@@ -236,8 +236,9 @@ function mostrarResultado() {
       <div id="compat"></div>
       <div class="res-botoes">
         <button class="botao" id="baixar">Baixar card</button>
-        <button class="botao claro largo" id="desafiar">Desafiar um amigo</button>
         <button class="botao claro" id="compartilhar">Compartilhar</button>
+        <button class="botao claro largo" id="desafiar">Desafiar um amigo</button>
+        <a class="botao claro largo" href="#poder">Descobrir meu poder</a>
         <button class="botao claro largo" id="refazer">Refazer o teste</button>
       </div>
       <p class="credito">${credito(d)}</p>
@@ -250,6 +251,7 @@ function mostrarResultado() {
   if (location.search.includes('vercard')) gerarCard(d, top.pct).then(b => { const i = new Image(); i.src = URL.createObjectURL(b); i.style.cssText = 'width:100%;margin-top:20px;border:2px solid #141414'; box.append(i); });
   $('#compartilhar').onclick = () => compartilhar(d, top.pct);
   $('#compartilhar').hidden = !navigator.share;
+  $('#baixar').classList.toggle('largo', !navigator.share);
   $('#desafiar').onclick = () => desafiar(lista);
   if (amigo) {
     const meu = decodificar(codificar(lista)), dele = decodificar(amigo.cod);

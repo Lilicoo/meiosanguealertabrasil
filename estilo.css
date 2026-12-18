@@ -186,3 +186,10 @@ input:focus,textarea:focus{background:#fff;box-shadow:3px 3px 0 var(--laranja)}
 .ql-nota span{font-weight:800}
 .ql-home{margin-top:10px}
 .abas a[data-aba=quizlivros] svg{fill:none;stroke-width:2}
+
+/* teste do poder */
+.pd-res{border-top:14px solid var(--x1)}
+.pd-res small{font-weight:800;text-transform:uppercase;color:var(--fraco)}
+.pd-res h2{font:900 clamp(28px,8vw,44px)/1.05 Unbounded;text-transform:uppercase;margin:6px 0 8px}
+.pd-res .pd-quem{display:inline-block;background:var(--x1);border:2px solid var(--tinta);border-radius:999px;padding:4px 12px;font-weight:800;margin-bottom:12px}
+.pd-res .pd-seg{margin-top:12px;font-weight:700}
