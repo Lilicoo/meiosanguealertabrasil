@@ -1,5 +1,5 @@
-import { DEUSES, PERGUNTAS } from './dados.js?v=8';
-import { calcular } from './calculo.js?v=8';
+import { DEUSES, PERGUNTAS } from './dados.js?v=9';
+import { calcular } from './calculo.js?v=9';
 
 const $ = s => document.querySelector(s);
 const CHAVE = 'msab-teste-v1';
@@ -43,6 +43,7 @@ function montarListas() {
     a.href = '#deuses'; a.className = 'mini-card' + (simb(d) ? ' simb' : '');
     cores(a, d);
     a.innerHTML = `<img src="${d.arte}" alt="${d.nome}" loading="lazy" width="132" height="176"><span>${d.nome}</span>`;
+    a.addEventListener('click', e => { e.preventDefault(); abrirFicha(d); });
     faixa.append(a);
   }
   const grade = $('#grade');
@@ -51,10 +52,40 @@ function montarListas() {
     c.className = 'deus' + (simb(d) ? ' simb' : '');
     cores(c, d);
     c.innerHTML = `<div class="im"><img src="${d.arte}" alt="${d.nome}" loading="lazy"></div>
-      <div class="tx"><b>${d.nome}</b><small>Chalé ${d.chale}${d.romano !== d.nome ? ' · ' + d.romano : ''}</small><p>${d.filhos}</p></div>`;
+      <div class="tx"><b>${d.nome}</b><small>Chalé ${d.chale}${d.romano !== d.nome ? ' · ' + d.romano : ''}</small><p>${d.filhos}</p><span class="ver">Ver ficha</span></div>`;
+    c.tabIndex = 0; c.setAttribute('role', 'button'); c.setAttribute('aria-label', 'Ficha de ' + d.nome);
+    c.addEventListener('click', () => abrirFicha(d));
+    c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrirFicha(d); } });
     grade.append(c);
   }
 }
+
+/* ---------- ficha do deus ---------- */
+function abrirFicha(d) {
+  const dlg = $('#ficha');
+  cores(dlg, d);
+  dlg.classList.toggle('simb', simb(d));
+  $('#fichaCorpo').innerHTML = `
+    <div class="f-im"><span class="f-chale">Chalé ${d.chale}</span><img src="${d.arte}" alt="${d.nome}"></div>
+    <div class="f-tx">
+      <p class="f-sobre">${d.romano !== d.nome ? 'Forma romana: ' + d.romano : 'Mesmo nome em Roma'}</p>
+      <h2>${d.nome}</h2>
+      <p class="f-titulo">${d.titulo}</p>
+      <h3>Filhos nos livros e na série</h3>
+      <p>${d.filhos}</p>
+      <h3>Símbolos</h3>
+      <ul class="f-simb">${d.simbolos.map(x => `<li>${x}</li>`).join('')}</ul>
+      <h3>Curiosidades</h3>
+      <ol class="f-cur">${d.curiosidades.map(x => `<li>${x}</li>`).join('')}</ol>
+      <p class="credito">${credito(d)}</p>
+      <div class="f-acoes"><a class="botao" href="#teste" id="fichaTeste">Fazer o teste</a><button class="botao claro" id="fichaFechar">Fechar</button></div>
+    </div>`;
+  $('#fichaFechar').onclick = () => dlg.close();
+  $('#fichaTeste').onclick = () => dlg.close();
+  if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+  dlg.scrollTop = 0;
+}
+$('#ficha').addEventListener('click', e => { if (e.target.id === 'ficha') e.target.close(); });
 
 /* ---------- teste ---------- */
 function telaTeste() {

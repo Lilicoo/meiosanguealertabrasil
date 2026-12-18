@@ -143,3 +143,24 @@ input:focus,textarea:focus{background:#fff;box-shadow:3px 3px 0 var(--laranja)}
 
 .siga{display:inline-block;margin-top:12px;padding:10px 16px;border:2.5px solid var(--tinta,#141414);border-radius:12px;background:#ff5b1f;color:#141414;font-weight:800;text-decoration:none;box-shadow:3px 3px 0 #141414}
 .siga:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #141414}
+
+/* ficha do deus */
+.deus{cursor:pointer;transition:transform .12s}
+.deus:active{transform:translate(2px,2px)}
+.deus .ver{display:inline-block;margin-top:8px;font:900 11px Unbounded;text-transform:uppercase;color:var(--laranja)}
+.ficha{border:var(--borda);border-radius:18px;padding:0;width:min(560px,calc(100% - 24px));max-height:calc(100dvh - 40px);margin:auto;background:var(--branco);color:var(--tinta);box-shadow:6px 6px 0 var(--tinta);overflow:auto}
+.ficha::backdrop{background:rgba(20,20,20,.55)}
+.ficha .f-im{position:relative;aspect-ratio:4/3;background:var(--x1);border-bottom:var(--borda)}
+.ficha .f-im img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.ficha.simb .f-im img{object-fit:contain;padding:12%}
+.ficha .f-chale{position:absolute;left:14px;top:14px;background:var(--tinta);color:var(--branco);font:900 13px Unbounded;padding:6px 10px;text-transform:uppercase}
+.ficha .f-tx{padding:18px 18px 20px}
+.ficha .f-sobre{font-size:12px;font-weight:800;color:var(--fraco);text-transform:uppercase;letter-spacing:.04em}
+.ficha h2{font:900 clamp(34px,9vw,52px)/1 Unbounded;text-transform:uppercase;margin:4px 0 6px}
+.ficha .f-titulo{font-weight:800;color:var(--fraco);margin-bottom:6px}
+.ficha h3{font:900 13px Unbounded;text-transform:uppercase;margin:16px 0 6px}
+.ficha .f-simb{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0}
+.ficha .f-simb li{border:2px solid var(--tinta);border-radius:999px;padding:4px 12px;font-weight:800;font-size:13px;background:var(--x2)}
+.ficha .f-cur{padding-left:20px;display:grid;gap:8px}
+.ficha .f-acoes{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.ficha .f-acoes .botao{flex:1;text-align:center}

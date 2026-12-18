@@ -12,7 +12,7 @@
 <meta property="og:description" content="35 perguntas para descobrir quem é o seu parente divino.">
 <meta property="og:image" content="img/zeus.webp">
 <link rel="preload" href="fontes/unbounded-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilo.css?v=8">
+<link rel="stylesheet" href="estilo.css?v=9">
 </head>
 <body>
 <div class="fundo" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -78,7 +78,7 @@
   <!-- DEUSES -->
   <section id="deuses" class="tela" hidden>
     <h1 class="titulo">Os 18 deuses<br><em>do teste</em></h1>
-    <p class="sub">Só entram deuses que têm filhos semideuses nos livros ou na série. Por isso Hera, Ártemis e Héstia ficam de fora.</p>
+    <p class="sub">Só entram deuses que têm filhos semideuses nos livros ou na série. Por isso Hera, Ártemis e Héstia ficam de fora. Toque num deus para ver a ficha completa.</p>
     <div class="grade" id="grade"></div>
   </section>
 
@@ -99,6 +99,8 @@
   </section>
 </main>
 
+<dialog id="ficha" class="ficha" aria-label="Ficha do deus"><div id="fichaCorpo"></div></dialog>
+
 <nav class="abas" aria-label="Seções">
   <a href="#inicio" data-aba="inicio"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Início</a>
   <a href="#teste" data-aba="teste"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>Teste</a>
@@ -106,6 +108,6 @@
   <a href="#sobre" data-aba="sobre"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5" stroke-linecap="round"/></svg>Sobre</a>
 </nav>
 
-<script type="module" src="js/app.js?v=8"></script>
+<script type="module" src="js/app.js?v=9"></script>
 </body>
 </html>
