@@ -173,3 +173,16 @@ input:focus,textarea:focus{background:#fff;box-shadow:3px 3px 0 var(--laranja)}
 .compat .c-num b{font:900 44px/1 Unbounded}
 .compat .c-num span{font-weight:800}
 .compat .c-pais{font-size:13px;color:var(--fraco);margin-top:6px;font-weight:700}
+
+/* quiz dos livros */
+.opcao.certa{background:#7be38a}
+.opcao.errada{background:#ff8a8a}
+.opcao:disabled{color:var(--tinta);opacity:1}
+.ql-retorno{margin:14px 0 4px;font-weight:800}
+#qlProxima{margin-top:10px}
+.ql-fim small{font-weight:800;text-transform:uppercase;color:var(--fraco)}
+.ql-nota{display:flex;align-items:baseline;gap:10px;margin:4px 0 8px}
+.ql-nota b{font:900 64px/1 Unbounded}
+.ql-nota span{font-weight:800}
+.ql-home{margin-top:10px}
+.abas a[data-aba=quizlivros] svg{fill:none;stroke-width:2}
