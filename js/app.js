@@ -1,5 +1,5 @@
-import { DEUSES, PERGUNTAS } from './dados.js?v=7';
-import { calcular } from './calculo.js?v=7';
+import { DEUSES, PERGUNTAS } from './dados.js?v=8';
+import { calcular } from './calculo.js?v=8';
 
 const $ = s => document.querySelector(s);
 const CHAVE = 'msab-teste-v1';
@@ -160,6 +160,7 @@ function mostrarResultado() {
         <button class="botao claro largo" id="refazer">Refazer o teste</button>
       </div>
       <p class="credito">${credito(d)}</p>
+      <a class="siga" href="https://www.instagram.com/meiosanguealertabrasil/" target="_blank" rel="noopener noreferrer">Siga @meiosanguealertabrasil no Instagram</a>
     </div>
   </article>`;
   cores(box.querySelector('.res'), d);
@@ -262,7 +263,9 @@ async function gerarCard(d, pct) {
   g.fillText('de afinidade divina', tx + pw + 24, y + ah + 378);
 
   g.fillStyle = TINTA; g.font = '800 26px Manrope';
-  g.fillText('Faça o teste: ' + location.host + location.pathname.replace(/index\.html$/, ''), 80, H - 50);
+  g.fillText('Faça o teste: ' + location.host + location.pathname.replace(/index\.html$/, ''), 80, H - 62);
+  g.fillStyle = LARANJA; g.font = '800 26px Manrope';
+  g.fillText('Instagram @meiosanguealertabrasil', 80, H - 24);
   return new Promise(ok => cv.toBlob(ok, 'image/png'));
 }
 
@@ -284,7 +287,7 @@ function baixar(blob, d) {
 }
 
 async function compartilhar(d, pct) {
-  const texto = `Meu parente divino é ${d.nome} (${pct}% de afinidade). Faça o teste da Meio-Sangue Alerta Brasil:`;
+  const texto = `Meu parente divino é ${d.nome} (${pct}% de afinidade). Siga @meiosanguealertabrasil no Instagram e faça o teste:`;
   const url = location.href.split('#')[0];
   try {
     const blob = await gerarCard(d, pct);

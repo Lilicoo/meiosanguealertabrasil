@@ -140,3 +140,6 @@ input:focus,textarea:focus{background:#fff;box-shadow:3px 3px 0 var(--laranja)}
 
 @media (min-width:700px){.grade{grid-template-columns:1fr 1fr 1fr}main{max-width:720px}#teste,#inicio{max-width:560px;margin:0 auto}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.siga{display:inline-block;margin-top:12px;padding:10px 16px;border:2.5px solid var(--tinta,#141414);border-radius:12px;background:#ff5b1f;color:#141414;font-weight:800;text-decoration:none;box-shadow:3px 3px 0 #141414}
+.siga:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #141414}
