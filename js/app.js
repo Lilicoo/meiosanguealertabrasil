@@ -1,5 +1,5 @@
-import { DEUSES, PERGUNTAS } from './dados.js?v=9';
-import { calcular } from './calculo.js?v=9';
+import { DEUSES, PERGUNTAS } from './dados.js?v=10';
+import { calcular } from './calculo.js?v=10';
 
 const $ = s => document.querySelector(s);
 const CHAVE = 'msab-teste-v1';
@@ -8,6 +8,54 @@ const RECLAMADO = { m: 'Reclamado', f: 'Reclamada', n: 'Reclamade' };
 const simb = d => d.arte.startsWith('simbolos/');
 
 let estado = carregar() || { nome: '', genero: 'n', atual: 0, respostas: Array(PERGUNTAS.length).fill(undefined), fim: false };
+
+/* ---------- desafio de amigo ---------- */
+const CHAVE_AMIGO = 'msab-amigo-v1';
+let amigo = null;
+try { amigo = JSON.parse(localStorage.getItem(CHAVE_AMIGO)); } catch {}
+(function lerLinkAmigo() {
+  const q = new URLSearchParams(location.search);
+  const cod = q.get('amigo');
+  if (!cod) return;
+  if (/^[0-9a-z]{36}$/.test(cod)) {
+    const nome = (q.get('de') || '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 28) || 'Seu amigo';
+    amigo = { cod, nome };
+    try { localStorage.setItem(CHAVE_AMIGO, JSON.stringify(amigo)); } catch {}
+  }
+  q.delete('amigo'); q.delete('de');
+  const resto = q.toString();
+  history.replaceState(null, '', location.pathname + (resto ? '?' + resto : '') + location.hash);
+})();
+function decodificar(cod) {
+  const v = [];
+  for (let i = 0; i < cod.length; i += 2) v.push(Math.min(100, parseInt(cod.slice(i, i + 2), 36)));
+  return v;
+}
+function codificar(lista) {
+  const pct = {}; for (const x of lista) pct[x.deus.id] = x.pct;
+  return DEUSES.map(d => Math.max(0, Math.min(100, Math.round(pct[d.id] || 0))).toString(36).padStart(2, '0')).join('');
+}
+function compatibilidade(a, b) {
+  const n = a.length, ma = a.reduce((x, y) => x + y, 0) / n, mb = b.reduce((x, y) => x + y, 0) / n;
+  let num = 0, da = 0, db = 0;
+  for (let i = 0; i < n; i++) { num += (a[i] - ma) * (b[i] - mb); da += (a[i] - ma) ** 2; db += (b[i] - mb) ** 2; }
+  if (!da || !db) return 50;
+  return Math.round(50 + 50 * num / Math.sqrt(da * db));
+}
+function fraseCompat(c) {
+  if (c >= 80) return 'Almas do mesmo chalé. Vocês reagem ao mundo quase do mesmo jeito.';
+  if (c >= 60) return 'Dupla de missão. Pensam parecido onde importa e se completam no resto.';
+  if (c >= 40) return 'Rivais amigáveis. Cada um puxa para um lado, e é isso que deixa a dupla forte.';
+  return 'Opostos completos. Ou vocês se completam, ou viram a próxima guerra do acampamento.';
+}
+function mostrarDesafio() {
+  const el = $('#avisoAmigo');
+  if (!el) return;
+  el.hidden = !amigo;
+  if (amigo) $('#avisoAmigoNome').textContent = amigo.nome;
+  const el2 = $('#avisoAmigo2');
+  if (el2) { el2.hidden = !amigo; if (amigo) el2.querySelector('.aviso-nome').textContent = amigo.nome; }
+}
 
 function carregar() { try { return JSON.parse(localStorage.getItem(CHAVE)); } catch { return null; } }
 function salvar() { try { localStorage.setItem(CHAVE, JSON.stringify(estado)); } catch {} }
@@ -185,8 +233,10 @@ function mostrarResultado() {
       <div class="outros"><h3>Outras afinidades</h3>
         ${lista.slice(1, 4).map(x => `<div class="linha-af" style="--x1:${x.deus.cores[0]}"><span>${x.deus.nome}</span><div><i style="width:${x.pct}%;background:${x.deus.cores[0]}"></i></div><em>${x.pct}%</em></div>`).join('')}
       </div>
+      <div id="compat"></div>
       <div class="res-botoes">
         <button class="botao" id="baixar">Baixar card</button>
+        <button class="botao claro largo" id="desafiar">Desafiar um amigo</button>
         <button class="botao claro" id="compartilhar">Compartilhar</button>
         <button class="botao claro largo" id="refazer">Refazer o teste</button>
       </div>
@@ -200,6 +250,27 @@ function mostrarResultado() {
   if (location.search.includes('vercard')) gerarCard(d, top.pct).then(b => { const i = new Image(); i.src = URL.createObjectURL(b); i.style.cssText = 'width:100%;margin-top:20px;border:2px solid #141414'; box.append(i); });
   $('#compartilhar').onclick = () => compartilhar(d, top.pct);
   $('#compartilhar').hidden = !navigator.share;
+  $('#desafiar').onclick = () => desafiar(lista);
+  if (amigo) {
+    const meu = decodificar(codificar(lista)), dele = decodificar(amigo.cod);
+    const c = compatibilidade(meu, dele);
+    const topAmigo = DEUSES[dele.indexOf(Math.max(...dele))];
+    const caixa = $('#compat');
+    caixa.className = 'compat';
+    caixa.innerHTML = `<h3>Você e <span class="c-nome"></span></h3><div class="c-num"><b>${c}%</b><span>de compatibilidade</span></div><p>${fraseCompat(c)}</p><p class="c-pais"><span class="c-nome"></span> é de ${topAmigo.nome}. Você é de ${d.nome}.</p>`;
+    caixa.querySelectorAll('.c-nome').forEach(x => x.textContent = amigo.nome);
+  }
+}
+
+async function desafiar(lista) {
+  const nome = (estado.nome || '').trim().slice(0, 28);
+  const url = location.origin + location.pathname + '?amigo=' + codificar(lista) + (nome ? '&de=' + encodeURIComponent(nome) : '') + '#teste';
+  const texto = 'Faz o teste do parente divino e vê quanto a gente combina:';
+  try {
+    if (navigator.share) { await navigator.share({ text: texto, url }); return; }
+  } catch (e) { if (e && e.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(texto + ' ' + url); $('#desafiar').textContent = 'Link copiado!'; }
+  catch { prompt('Copie o link e mande para o amigo:', url); }
 }
 
 function credito(d) {
@@ -329,4 +400,5 @@ async function compartilhar(d, pct) {
 }
 
 montarListas();
+mostrarDesafio();
 mostrar();

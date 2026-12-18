@@ -164,3 +164,12 @@ input:focus,textarea:focus{background:#fff;box-shadow:3px 3px 0 var(--laranja)}
 .ficha .f-cur{padding-left:20px;display:grid;gap:8px}
 .ficha .f-acoes{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
 .ficha .f-acoes .botao{flex:1;text-align:center}
+
+/* desafio de amigo */
+.aviso-amigo{margin:0 0 14px;padding:12px 14px;border:var(--borda);border-radius:12px;background:#ffd34d;box-shadow:3px 3px 0 var(--tinta);font-weight:700}
+.compat{margin-top:18px;padding:16px;border:var(--borda);border-radius:14px;background:#ffd34d;box-shadow:var(--sombra)}
+.compat h3{font:900 14px Unbounded;text-transform:uppercase;margin-bottom:6px}
+.compat .c-num{display:flex;align-items:baseline;gap:10px;margin-bottom:6px}
+.compat .c-num b{font:900 44px/1 Unbounded}
+.compat .c-num span{font-weight:800}
+.compat .c-pais{font-size:13px;color:var(--fraco);margin-top:6px;font-weight:700}
